@@ -1,33 +1,89 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# 🌍 EcoCart – Amazon Carbon Tracker
 
-## Getting Started
+## 🧩 Overview
+EcoAudit is a browser extension that tracks the **carbon footprint of products on Amazon**.  
+It uses a backend powered by Supabase to store and manage user data.
 
-First, run the development server:
+---
 
-```bash
-pnpm dev
-# or
-npm run dev
-```
+## ⚙️ How it Works
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
+1. User logs in through the extension popup
+2. When user clicks **“Add to Cart”** on Amazon:
+   - Extension scrapes product data:
+     - Product name
+     - Category
+     - Weight (if available)
+   - Calculates estimated carbon footprint
+   - Converts it into a human-friendly format (🚗 km driving equivalent)
+   - Sends data to backend (Supabase)
 
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
+---
 
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
+## 🧠 Backend (Supabase)
 
-## Making production build
+- Stores product data:
+  - `user_id`
+  - `product_name`
+  - `category`
+  - `carbon_value`
+- Uses **Row Level Security (RLS)** to ensure data privacy
+- Handles **authentication (login/signup)**
 
-Run the following:
+---
 
-```bash
-pnpm build
-# or
-npm run build
-```
+## 📊 Dashboard Features
 
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
+- View all tracked products
+- Shows environmental impact as:
+  - 🚗 Driving distance equivalent
+  - (kg CO₂ in smaller text)
+- Delete items from history
+- Logout functionality
 
-## Submit to the webstores
+---
 
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+## 🧠 Tech Stack
+
+### 🔹 Frontend (Extension)
+- Plasmo (Browser Extension Framework)
+- React + TypeScript
+- Tailwind CSS
+
+### 🔹 Backend (BaaS)
+- Supabase
+  - PostgreSQL Database
+  - Authentication
+  - Row Level Security (RLS)
+
+---
+
+## ⚡ Key Concepts
+
+- **Content Script** → Scrapes product data from Amazon
+- **Background Script** → Handles messaging & database operations
+- **Popup UI** → Displays dashboard and handles authentication
+
+---
+
+## 🧮 Carbon Estimation Logic
+
+- Based on:
+  - Product weight
+  - Category-based multipliers
+- Converted into:
+  - 🚗 Driving distance equivalent (easy to understand)
+
+---
+
+## 🎯 Goal
+
+To make **invisible environmental impact visible** and help users understand:
+
+> “What is the carbon cost of this purchase?”
+
+---
+
+## 🚀 One-Line Summary
+
+A browser extension that estimates and visualizes the carbon footprint of Amazon purchases using Supabase as backend.
